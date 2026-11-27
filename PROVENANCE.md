@@ -1,20 +1,20 @@
 ﻿# dsh-purge 1.1.71-go.2 (DSH Go portable build)
 
-本仓库是 dsh-purge 1.1.71 的移动端移植版（iPhone / Android 的 DSH Go 本机引擎可用）。
-仅新增 mobile 适配层：lib/mobile.js、surface/host 分支、跳过桌面 asar/shim 步骤、不 spawn 自重启。
+dsh-purge 1.1.71 的移动端移植版，供 iPhone / Android 上的 DSH Go 本机引擎使用。
+改动只有 mobile 适配层：新增 lib/mobile.js、surface/host 增加 mobile 分支、
+跳过桌面专属步骤（asar 换包 / cmd-flash shim / spawn 自重启），不再尝试重启宿主。
 
-## 校验值
+## 产物与校验值
 
 - 文件：dsh-purge-1.1.71-go.2.tgz
 - 字节：1683152
-- sha256：$sha256
-- md5：$md5
+- sha256：cc7f632cc4cd14aaa5c2233fcf32ff9dfc776e333996fe207463888f05348768
+- md5：4cfcc4617e85647eb7f67482302fa952
 
 ## 安装
 
-```
-plugin_manager action="install_bundle"
-target="https://cdn.jsdelivr.net/gh/wxb20050916-oss/dsh-purge-go@SHA/dsh-purge-1.1.71-go.2.tgz"
-```
+plugin_manager action="install_bundle" target="github:wxb20050916-oss/dsh-purge-go#<SHA>"
 
-或 github:wxb20050916-oss/dsh-purge-go#SHA。
+## 还原
+
+apply 时会为每个被改动的引擎文件写 .dshpurge.bak，--revert 语义可 100% 还原（已在 0.2.2-rc.1 上实测）。
